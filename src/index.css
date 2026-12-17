@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 8% 2%, rgb(13 148 136 / 14%), transparent 32rem),
+    radial-gradient(ellipse at 95% 15%, rgb(249 115 82 / 12%), transparent 28rem),
+    linear-gradient(180deg, #f7f5ef 0%, #f1f5f2 54%, #f7f6f1 100%);
+  color: #15323a;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.payflow-app {
+  min-height: 100vh;
+  color: #111827;
+}
+
+.payflow-glass {
+  border: 1px solid rgb(255 255 255 / 86%);
+  background: rgb(255 255 255 / 78%);
+  box-shadow:
+    0 24px 70px rgb(21 50 58 / 9%),
+    0 2px 8px rgb(21 50 58 / 4%);
+  backdrop-filter: blur(18px);
+}
+
+.payflow-eyebrow {
+  color: #0f766e;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.payflow-gradient-text {
+  background: linear-gradient(110deg, #5eead4 0%, #a3e635 52%, #fd9a75 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.payflow-page-wash {
+  background:
+    radial-gradient(ellipse at 8% 5%, rgb(13 148 136 / 12%), transparent 24rem),
+    radial-gradient(ellipse at 98% 20%, rgb(249 115 82 / 10%), transparent 23rem);
+}
+
+#payment,
+#transactions {
+  scroll-margin-top: 5.75rem;
+}
+
+@keyframes payflow-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payflow-in {
+  animation: payflow-in 240ms ease;
+}
+
+@keyframes payflow-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.payflow-float {
+  animation: payflow-float 5s ease-in-out infinite;
+}
+
+@keyframes payflow-drawer {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.payflow-drawer {
+  animation: payflow-drawer 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .payflow-in,
+  .payflow-drawer,
+  .payflow-float {
+    animation: none;
+  }
+}
